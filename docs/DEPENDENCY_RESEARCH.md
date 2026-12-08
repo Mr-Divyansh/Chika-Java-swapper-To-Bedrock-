@@ -16,10 +16,12 @@ Bedrock session, and explicit bidirectional packet/state conversion.
 | Package | Version checked | License | Runtime | Relevant capability | Gap for Chika |
 |---|---:|---|---|---|---|
 | [`bedrock-protocol`](https://github.com/PrismarineJS/bedrock-protocol) | 3.61.0 | MIT | Node.js >=24 | Bedrock packet schemas/serialization, login/encryption, Microsoft auth integration, RakNet and NetherNet options. Current package metadata depends on `nethernet` `^1.1.2`. | It is not a Java translator. Its NetherNet wrapper currently passes network ID, host, and WebRTC backend, but does not pass the direct HTTP signaling options exposed by `nethernet`; the BDS `/v1/join` route therefore needs an adapter or upstream/package change. |
+| [`CloudburstMC/Protocol`](https://github.com/CloudburstMC/Protocol) | `3.0.0.Beta14-SNAPSHOT` | Apache-2.0 | Java | Maintained Bedrock codec; source includes protocol 2225 mapped to Bedrock 1.26.60. Its connection module documents RakNet client/server sessions. | Codec/connection library only: no Java protocol translation or NetherNet client signaling in this artifact. |
 | [`nethernet`](https://github.com/PrismarineJS/node-nethernet) | 1.1.2 | MIT | Node.js >=24 | WebRTC NetherNet transport, direct HTTP(S) signaling, client identity assertion signing, server assertion/fingerprint verification, and explicit trust pin/approval hooks. Uses Werift 0.24.4 by default. | Does not obtain Microsoft credentials or interpret Bedrock packets. The caller must supply the authenticated token and matching P-384 key. |
 | [`prismarine-auth`](https://github.com/PrismarineJS/prismarine-auth) | 3.1.1 | MIT | Node.js package | Microsoft device-code flow, Xbox/XSTS authentication, Bedrock auth chain, and multiplayer token generation. | Chika's helper uses an in-memory cache and does not request passwords. No real Microsoft account/token issuance test has been run; this is not a Bedrock protocol translator. |
 | [`minecraft-protocol`](https://github.com/PrismarineJS/node-minecraft-protocol) | 1.68.0 | BSD-3-Clause | Node.js >=22 | Java protocol client/server packet parsing and serialization, login/encryption and status support. Its documentation lists Java 26.1 support. | It does not translate Java packets to Bedrock packets or provide a tested Chika proxy. Exact Java 26.1.2 client/proxy interoperation still needs tests. |
 | [`minecraft-data`](https://github.com/PrismarineJS/minecraft-data) | 3.119.0 | MIT | Node.js package | Protocol/version metadata and generated packet schemas used by the above libraries. Its current Java protocol data maps 26.1.2 to protocol 775; Bedrock protocol data maps 1.26.60 to protocol 2225. | Data availability is not proof of a functioning connection or complete gameplay translation. |
+| [`ViaProxy` + `ViaBedrock`](https://github.com/ViaVersion/ViaProxy) | ViaProxy source references `ViaBedrock 0.0.32-20261030.114258-1` | GPL-3.0 | Java | Explicit Java-client-to-Bedrock proxy; ViaProxy's README lists Java clients through 26.3, Bedrock 1.26.60 (WIP), and its `BedrockProxyConnection` uses Java NetherNet HTTP client signaling plus Xbox account tokens. | ViaBedrock calls itself early-stage/not for regular use; its feature list leaves inventory translation incomplete. Target 1.26.66.1 is not verified. GPL distribution obligations also conflict with shipping it inside the current MIT Chika artifact without a deliberate licensing plan. |
 
 Versions, licenses, and engine requirements above were checked against npm package
 metadata on the research date. Pin exact versions and commit the lockfile before
@@ -65,6 +67,22 @@ and clears its cache at teardown. Its real account flow, token issuance, and ser
 connection have not been tested; it does not unblock installation of
 `bedrock-protocol` or establish server compatibility.
 
+## Java-native alternative
+
+ViaProxy is the strongest maintained reverse-bridge candidate found: it explicitly
+connects Java clients to Bedrock servers, and its current Bedrock backend uses
+`NetherNetHTTPClientSignaling`, `MinecraftAuth`, and `ViaBedrock`. ViaProxy's README
+lists Java 26.1.2 within its supported client range and Bedrock 1.26.60 as work in
+progress. Cloudburst's `Bedrock_v2225` source maps protocol 2225 to 1.26.60, but that
+does not prove compatibility with the user's 1.26.66.1 server.
+
+It is not a drop-in Chika dependency: ViaProxy is a standalone GPL-3.0 application,
+ViaBedrock is explicitly early-stage, client/server-authoritative inventory support
+is unchecked, and Chika is currently MIT. Embedding it would require a deliberate
+GPL-compatible distribution plan and a new Fabric integration layer. ViaFabricPlus
+is a Fabric client mod for Java 26.1.2, but its current README lists Bedrock 1.26.20
+with missing features, so it does not establish support for this target either.
+
 ## Compatibility matrix
 
 | Side | Requested target | Research evidence | Status |
@@ -106,3 +124,7 @@ a JVM implementation before promising a distributable mod JAR.
 - [minecraft-data Java protocol versions](https://github.com/PrismarineJS/minecraft-data/blob/master/data/pc/common/protocolVersions.json)
 - [minecraft-data Bedrock protocol versions](https://github.com/PrismarineJS/minecraft-data/blob/master/data/bedrock/common/protocolVersions.json)
 - [Mojang NetherNet HTTP signaling guide](https://github.com/Mojang/bedrock-protocol-docs/blob/main/additional_docs/NetherNetOnboardingGuide.md)
+- [CloudburstMC Bedrock Protocol](https://github.com/CloudburstMC/Protocol)
+- [ViaProxy](https://github.com/ViaVersion/ViaProxy)
+- [ViaBedrock](https://github.com/RaphiMC/ViaBedrock)
+- [ViaFabricPlus](https://github.com/ViaVersion/ViaFabricPlus)

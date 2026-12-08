@@ -9,6 +9,7 @@
 | Bedrock protocol | 2225 | `minecraft-data` lists 2225 for Bedrock 1.26.60. | Same protocol number is a compatibility lead, not proof of 1.26.66.1 support. |
 | Microsoft/Xbox auth | Device code | A development helper uses `prismarine-auth` 3.1.1, an in-memory cache, and a generated matching P-384 key; it requests auth using the target version string. | Unit tested with a fake authflow only; no real Microsoft sign-in or token issuance test. |
 | NetherNet signaling | HTTP `/v1/join` | A development session helper wires device-code auth to a `nethernet` transport adapter and requires HTTPS or a pinned HTTP server key. | Lifecycle tests use injected fixtures only; live signaling/transport and server interoperability are untested. |
+| Alternative Java bridge | ViaProxy + ViaBedrock | Upstream lists Java clients through 26.3 and Bedrock 1.26.60 WIP; Cloudburst codec maps protocol 2225 to 1.26.60. | Not integrated; GPL-3.0 distribution obligations, incomplete inventory support, and exact 1.26.66.1 compatibility remain unresolved. |
 
 The target server's successful metadata response does not constitute a Bedrock login.
 Exact target compatibility requires an authenticated real-server test through world
