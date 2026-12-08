@@ -14,4 +14,11 @@ jobs:
         with:
           java-version: "25"
           distribution: "microsoft"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: bridge
+      - run: npm test
+        working-directory: bridge
       - run: ./gradlew test

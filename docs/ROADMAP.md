@@ -7,30 +7,51 @@ implemented and must not be released as playable.
 - [x] Audit active Fabric source, tests, CI, Axiom, and Java2Bedrock
 - [x] Research current protocol and transport dependencies
 - [x] Set Fabric Loader build/metadata minimum to 0.20.1
-- [ ] Repair or remove the unresolved Axiom submodule gitlink
+- [x] Restore `.gitmodules` mappings and verify both submodule gitlinks
 - [ ] Decide and test a cross-platform bridge-runtime packaging strategy
 - [x] Run Gradle test/build on this branch
 
-## Milestone 1: Authenticated Bedrock transport
-- [ ] Microsoft device-code flow; no password collection
-- [ ] GameServerToken and matching client P-384 key
-- [ ] Direct HTTP `/v1/join/{networkId}` offer/answer integration
-- [ ] Server identity/signature validation and explicit trust/pinning
-- [ ] ICE, DTLS, SCTP, reliable data channel, timeout, cancellation, teardown
-- [ ] Unit and live-server transport/auth tests
+## Milestone 1: Java protocol frontend
+- [x] Add an isolated loopback Java protocol endpoint for Java 26.1.2 status
+- [ ] Integrate Java login/configuration sessions with the Fabric multiplayer flow
 
-## Milestone 2: Bedrock login and world state
+## Milestone 2: Bedrock authentication and NetherNet transport
+- [x] Add Microsoft device-code auth helper; no password collection or disk token cache
+- [ ] Resolve approved/reproducible source for `prismarine-xbox-services`
+- [x] Obtain auth chain, GameServerToken, and matching client P-384 key from the auth helper
+- [x] Add direct HTTP `/v1/join/{networkId}` transport adapter with pin validation
+- [x] Delegate server identity/signature verification to `nethernet`; require HTTPS or a configured pin
+- [ ] Persistent operator-key storage and user trust UI
+- [ ] Live ICE/DTLS/SCTP negotiation and reliable data channel verification
+- [x] Add timeout, cancellation, and cleanup handling to the transport adapter
+- [x] Transport input validation and pre-cancel tests
+- [ ] Microsoft device-code sign-in, auth-token issuance, and live transport tests
+- [ ] Live-server transport/auth tests
+
+## Milestone 3: Successful Bedrock login
 - [ ] Exact-version protocol negotiation and clear incompatibility failures
 - [ ] Login/encryption/resource packs and registry/world initialization
 - [ ] Real BDS login and world-entry test
 
-## Milestone 3: Java frontend and translation
-- [ ] Java handshake, status, login, configuration, play, keep-alive, disconnect
-- [ ] Bidirectional world/chunk, movement, block, entity, and chat translation
-- [ ] Inventory, items, interactions, commands, and resources by declared scope
+## Milestone 4: World and chunk translation
+- [ ] Bedrock world bootstrap and Java registry translation
+- [ ] Bidirectional chunk and block-state translation with packet tests
+
+## Milestone 5: Movement and basic gameplay
+- [ ] Player position, rotation, jump, and keep-alive synchronization
+- [ ] Block breaking, placement, and interaction round trips
+
+## Milestone 6: Blocks, entities, inventory, and chat
+- [ ] Entity metadata, spawn, movement, and removal translation
+- [ ] Inventory, items, containers, and resource-pack scope
+- [ ] Bidirectional chat and command behavior
 - [ ] Vanilla Java server regression and translator packet tests
 
-## Milestone 4: Release gate
+## Milestone 7: Stability and recovery
+- [ ] Connection timeout, cancellation, clean disconnect, reconnect, and cleanup tests
+- [ ] Real BDS gameplay acceptance tests; record unsupported features
+
+## Milestone 8: Release gate
 - [ ] Pass the documented real-server gameplay acceptance tests
 - [ ] Verify reconnect, cancellation, disconnect, and failure handling
 - [ ] Pin dependencies, publish licenses, and create reproducible platform artifacts

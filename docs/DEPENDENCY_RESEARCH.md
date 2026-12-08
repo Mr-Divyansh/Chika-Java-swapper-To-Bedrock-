@@ -17,6 +17,7 @@ Bedrock session, and explicit bidirectional packet/state conversion.
 |---|---:|---|---|---|---|
 | [`bedrock-protocol`](https://github.com/PrismarineJS/bedrock-protocol) | 3.61.0 | MIT | Node.js >=24 | Bedrock packet schemas/serialization, login/encryption, Microsoft auth integration, RakNet and NetherNet options. Current package metadata depends on `nethernet` `^1.1.2`. | It is not a Java translator. Its NetherNet wrapper currently passes network ID, host, and WebRTC backend, but does not pass the direct HTTP signaling options exposed by `nethernet`; the BDS `/v1/join` route therefore needs an adapter or upstream/package change. |
 | [`nethernet`](https://github.com/PrismarineJS/node-nethernet) | 1.1.2 | MIT | Node.js >=24 | WebRTC NetherNet transport, direct HTTP(S) signaling, client identity assertion signing, server assertion/fingerprint verification, and explicit trust pin/approval hooks. Uses Werift 0.24.4 by default. | Does not obtain Microsoft credentials or interpret Bedrock packets. The caller must supply the authenticated token and matching P-384 key. |
+| [`prismarine-auth`](https://github.com/PrismarineJS/prismarine-auth) | 3.1.1 | MIT | Node.js package | Microsoft device-code flow, Xbox/XSTS authentication, Bedrock auth chain, and multiplayer token generation. | Chika's helper uses an in-memory cache and does not request passwords. No real Microsoft account/token issuance test has been run; this is not a Bedrock protocol translator. |
 | [`minecraft-protocol`](https://github.com/PrismarineJS/node-minecraft-protocol) | 1.68.0 | BSD-3-Clause | Node.js >=22 | Java protocol client/server packet parsing and serialization, login/encryption and status support. Its documentation lists Java 26.1 support. | It does not translate Java packets to Bedrock packets or provide a tested Chika proxy. Exact Java 26.1.2 client/proxy interoperation still needs tests. |
 | [`minecraft-data`](https://github.com/PrismarineJS/minecraft-data) | 3.119.0 | MIT | Node.js package | Protocol/version metadata and generated packet schemas used by the above libraries. Its current Java protocol data maps 26.1.2 to protocol 775; Bedrock protocol data maps 1.26.60 to protocol 2225. | Data availability is not proof of a functioning connection or complete gameplay translation. |
 
@@ -43,8 +44,22 @@ The current `bedrock-protocol` wrapper supports LAN and Minecraft-services signa
 but its `NethernetClient` construction does not forward the `http` option needed for
 the direct BDS HTTP mode. Passing `signalling: "services"` is not a replacement for a
 known server's `/v1/join` HTTP exchange: it requires a services session and network
-ID. This integration gap must be resolved intentionally; monkey-patching an installed
-dependency at runtime is not an acceptable production design.
+ID. Chika now has a separate direct `nethernet` adapter that accepts an authenticated
+token and key; Bedrock packet serialization/login is still not wired to that
+connection. Runtime monkey-patching of an installed dependency remains unacceptable.
+
+An installation attempt for `bedrock-protocol` 3.61.0 also failed because its npm
+metadata pins `prismarine-xbox-services` to a GitHub commit rather than a registry
+release, while this environment disables Git-based package fetching. No workaround or
+substitute was used. This is a dependency reproducibility blocker that must be resolved
+through an approved, maintained dependency source before the Bedrock layer can be
+integrated.
+
+The separately pinned `prismarine-auth` 3.1.1 dependency is available from the npm
+registry. Chika's development helper now prepares device-code authentication, an
+in-memory token cache, the Bedrock auth chain, a multiplayer token, and a matching
+P-384 client key. Its real account flow and resulting token have not been tested; it
+does not unblock installation of `bedrock-protocol` or establish server compatibility.
 
 ## Compatibility matrix
 

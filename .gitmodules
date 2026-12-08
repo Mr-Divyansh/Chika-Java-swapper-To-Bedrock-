@@ -1,0 +1,6 @@
+[submodule "Axiom"]
+	path = Axiom
+	url = https://github.com/XenithRed/Axiom
+[submodule "Java2Bedrock"]
+	path = Java2Bedrock
+	url = https://github.com/MasterAtHax/Java2Bedrock

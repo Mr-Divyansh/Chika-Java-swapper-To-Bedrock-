@@ -1,0 +1,22 @@
+{
+  "name": "chika-java-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development Java protocol frontend for the Chika bridge",
+  "main": "src/java-frontend.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "minecraft-data": "3.119.0",
+    "minecraft-protocol": "1.68.0",
+    "nethernet": "1.1.2",
+    "prismarine-auth": "3.1.1"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}

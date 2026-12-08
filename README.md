@@ -6,7 +6,7 @@ A client-side Fabric mod for Minecraft Java 26.1.2. Chika detects Bedrock Dedica
 
 This build checks configured candidate ports using `GET /v1/join`. A valid NetherNet metadata response opens a Chika detection screen. A negative, invalid, unavailable or timed-out response resumes vanilla Java connection asynchronously.
 
-**This is not a playable reverse bridge yet.** Microsoft/Xbox authentication, GameServerToken, client identity assertions, WebRTC/NetherNet channels, Bedrock login, and Java↔Bedrock gameplay translation are not implemented. The detection screen says this clearly.
+**This is not a playable reverse bridge yet.** The Fabric mod does not integrate Microsoft/Xbox authentication, GameServerToken identity assertions, WebRTC/NetherNet channels, Bedrock login, or Java↔Bedrock gameplay translation. The separate `bridge/` development package has an isolated device-code auth helper, but it has not been tested with a real account or connected to the mod. The detection screen says this clearly.
 
 ## Target
 - Minecraft Java 26.1.2
@@ -33,13 +33,22 @@ timeout-millis=700
 Add any custom Bedrock signaling port to `probe-ports`. Only configured ports are probed. Ordinary Java destinations on other ports are not touched. A non-Bedrock server on a configured candidate port may have a short asynchronous probe delay; the render thread is never blocked.
 
 ## Build
-Requires JDK 25.
+The Fabric mod build requires JDK 25. The experimental Java protocol frontend tests
+require Node.js 24+.
 
 Windows: `gradlew.bat build`
 
 Linux/macOS: `./gradlew build`
 
 The mod JAR is in `mod/` (also generated in `build/libs/`).
+
+Run frontend checks separately from the repository root:
+
+```sh
+cd bridge
+npm ci
+npm test
+```
 
 ## Security
 - Read-only GET to the host and configured port entered by the player.
