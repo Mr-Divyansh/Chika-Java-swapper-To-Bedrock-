@@ -53,7 +53,9 @@ metadata pins `prismarine-xbox-services` to a GitHub commit rather than a regist
 release, while this environment disables Git-based package fetching. No workaround or
 substitute was used. This is a dependency reproducibility blocker that must be resolved
 through an approved, maintained dependency source before the Bedrock layer can be
-integrated.
+integrated. The npm registry currently returns 404 for `prismarine-xbox-services`,
+and `bedrock-protocol` 3.61.0 remains the published latest package with the same
+GitHub commit dependency. No approved registry release was found.
 
 The separately pinned `prismarine-auth` 3.1.1 dependency is available from the npm
 registry. Chika's development helper now prepares device-code authentication, an

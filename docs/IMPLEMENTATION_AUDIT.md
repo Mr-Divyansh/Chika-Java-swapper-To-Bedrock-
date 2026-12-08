@@ -106,4 +106,6 @@ mapping generation are not evidence of a working runtime.
    bump to 2.0.0, package the JAR/runtime, and consider merging to `main`.
 
 The exact-version real-server test and a Microsoft-authenticated test account are
-external prerequisites. No test in this audit claims that either has passed.
+external prerequisites. On 2026-12-08, the requested Aternos endpoint returned
+`Server not found`, so no live BDS session was available. No test in this audit
+claims that real Microsoft authentication or Bedrock gameplay has passed.
