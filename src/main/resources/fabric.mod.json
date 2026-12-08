@@ -14,5 +14,5 @@
   "environment": "client",
   "entrypoints": { "client": ["com.chika.javaswapper.ChikaJavaSwapperClient"] },
   "mixins": [{ "config": "chika-java-swapper.client.mixins.json", "environment": "client" }],
-  "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.1.2", "java": ">=25" }
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.1.2", "java": ">=25" }
 }

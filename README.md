@@ -10,7 +10,7 @@ This build checks configured candidate ports using `GET /v1/join`. A valid Nethe
 
 ## Target
 - Minecraft Java 26.1.2
-- Fabric Loader 0.19.3+
+- Fabric Loader 0.20.1+
 - Java 25+
 - Bedrock Dedicated Server using NetherNet (initial test target reported as BDS 1.26.66.1)
 

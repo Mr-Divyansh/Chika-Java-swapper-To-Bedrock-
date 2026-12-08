@@ -1,44 +1,37 @@
 # Roadmap
 
-## Phase 0: Foundation
-- [x] Fabric 26.1.2 split source sets
-- [x] Java 25 build configuration and wrapper
-- [x] Mod metadata and supplied icon packaging
-- [x] CI build workflow
+Current product state: **1.0.1 detection-only**. The requested 2.0.0 bridge is not
+implemented and must not be released as playable.
 
-## Phase 1: NetherNet detection
-- [x] Candidate port config
-- [x] HTTPS-first / HTTP-fallback GET /v1/join
-- [x] Async detection away from render thread
-- [x] Vanilla fallback for negative results
-- [x] Chika detection screen
-- [x] Metadata parser unit tests
-- [ ] CI build and test pass
-- [ ] Manual BDS 1.26.66.1 test
-- [ ] Ordinary Java server regression test
+## Milestone 0: Audit and reproducible target
+- [x] Audit active Fabric source, tests, CI, Axiom, and Java2Bedrock
+- [x] Research current protocol and transport dependencies
+- [x] Set Fabric Loader build/metadata minimum to 0.20.1
+- [ ] Repair or remove the unresolved Axiom submodule gitlink
+- [ ] Decide and test a cross-platform bridge-runtime packaging strategy
+- [x] Run Gradle test/build on this branch
 
-## Phase 2: Authenticated NetherNet client
-- [ ] GameServerToken acquisition
-- [ ] Client key pair and signed identity assertion
-- [ ] Full ICE gathering and SDP signaling
-- [ ] Server identity validation and key trust
-- [ ] Reliable/unreliable WebRTC data channels
+## Milestone 1: Authenticated Bedrock transport
+- [ ] Microsoft device-code flow; no password collection
+- [ ] GameServerToken and matching client P-384 key
+- [ ] Direct HTTP `/v1/join/{networkId}` offer/answer integration
+- [ ] Server identity/signature validation and explicit trust/pinning
+- [ ] ICE, DTLS, SCTP, reliable data channel, timeout, cancellation, teardown
+- [ ] Unit and live-server transport/auth tests
 
-## Phase 3: Bedrock login and world entry
-- [ ] Exact-version packet codec
-- [ ] Login and encryption
-- [ ] Registry and world initialization
+## Milestone 2: Bedrock login and world state
+- [ ] Exact-version protocol negotiation and clear incompatibility failures
+- [ ] Login/encryption/resource packs and registry/world initialization
+- [ ] Real BDS login and world-entry test
 
-## Phase 4: Gameplay
-- [ ] Movement, chunks and blocks
-- [ ] Entities, items and effects
-- [ ] Inventory, crafting and containers
-- [ ] Chat, commands and resource packs
+## Milestone 3: Java frontend and translation
+- [ ] Java handshake, status, login, configuration, play, keep-alive, disconnect
+- [ ] Bidirectional world/chunk, movement, block, entity, and chat translation
+- [ ] Inventory, items, interactions, commands, and resources by declared scope
+- [ ] Vanilla Java server regression and translator packet tests
 
-## Phase 5: Release
-- [ ] Interoperability tests
-- [ ] Performance profiling
-- [ ] Version compatibility matrix
-- [ ] Reproducible releases
-
-A detection-only build is not a completed playable bridge.
+## Milestone 4: Release gate
+- [ ] Pass the documented real-server gameplay acceptance tests
+- [ ] Verify reconnect, cancellation, disconnect, and failure handling
+- [ ] Pin dependencies, publish licenses, and create reproducible platform artifacts
+- [ ] Update user documentation and release 2.0.0 only after verification
