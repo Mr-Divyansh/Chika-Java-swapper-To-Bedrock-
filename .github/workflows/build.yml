@@ -1,5 +1,5 @@
 name: build
-on:
+"on":
   push:
     branches: ["main", "feat/**"]
   pull_request:
@@ -13,7 +13,7 @@ jobs:
         with:
           java-version: "25"
           distribution: "microsoft"
-      - run: ./gradlew build
+      - run: ./gradlew test build
       - uses: actions/upload-artifact@v7
         with:
           name: Chika-Java-to-Bedrock-Swapper
