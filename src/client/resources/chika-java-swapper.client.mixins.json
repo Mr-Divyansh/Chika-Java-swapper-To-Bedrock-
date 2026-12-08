@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.chika.javaswapper.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ConnectScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
