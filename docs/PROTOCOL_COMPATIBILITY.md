@@ -8,7 +8,7 @@
 | Bedrock Dedicated Server | 1.26.66.1 | User-provided target. | Exact patch has not been tested; it is not separately listed in current Bedrock protocol metadata. |
 | Bedrock protocol | 2225 | `minecraft-data` lists 2225 for Bedrock 1.26.60. | Same protocol number is a compatibility lead, not proof of 1.26.66.1 support. |
 | Microsoft/Xbox auth | Device code | A development helper uses `prismarine-auth` 3.1.1, an in-memory cache, and a generated matching P-384 key; it requests auth using the target version string. | Unit tested with a fake authflow only; no real Microsoft sign-in or token issuance test. |
-| NetherNet signaling | HTTP `/v1/join` | A development transport adapter uses `nethernet` and requires a supplied P-384 identity and HTTPS or a pinned HTTP server key. | Auth helper and transport are not wired together; live signaling/transport and server interoperability are untested. |
+| NetherNet signaling | HTTP `/v1/join` | A development session helper wires device-code auth to a `nethernet` transport adapter and requires HTTPS or a pinned HTTP server key. | Lifecycle tests use injected fixtures only; live signaling/transport and server interoperability are untested. |
 
 The target server's successful metadata response does not constitute a Bedrock login.
 Exact target compatibility requires an authenticated real-server test through world

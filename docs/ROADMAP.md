@@ -19,6 +19,7 @@ implemented and must not be released as playable.
 - [x] Add Microsoft device-code auth helper; no password collection or disk token cache
 - [ ] Resolve approved/reproducible source for `prismarine-xbox-services`
 - [x] Obtain auth chain, GameServerToken, and matching client P-384 key from the auth helper
+- [x] Wire authentication to NetherNet setup and clear auth state on teardown
 - [x] Add direct HTTP `/v1/join/{networkId}` transport adapter with pin validation
 - [x] Delegate server identity/signature verification to `nethernet`; require HTTPS or a configured pin
 - [ ] Persistent operator-key storage and user trust UI

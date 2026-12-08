@@ -34,10 +34,11 @@ detection screen.
 
 The `bridge/` development package now provides an isolated loopback Java protocol
 frontend, a Microsoft device-code auth helper with an in-memory cache, and a direct
-NetherNet transport adapter. The auth helper returns an auth chain, GameServerToken,
-and matching P-384 key; plaintext HTTP requires a pinned server key. These components
-are not launched by Fabric or wired together, and the transport is not connected to
-Bedrock packet login. No world/login packet is sent by the frontend.
+NetherNet transport adapter. A session helper wires authentication to the transport
+and clears auth state during teardown. The auth helper returns an auth chain,
+GameServerToken, and matching P-384 key; plaintext HTTP requires a pinned server key.
+This composition is not launched by Fabric and is not connected to Bedrock packet
+login. No world/login packet is sent by the frontend.
 
 `bedrock-protocol` has a direct-authenticated Bedrock client path but currently does
 not forward direct HTTP signaling configuration to its NetherNet transport wrapper.

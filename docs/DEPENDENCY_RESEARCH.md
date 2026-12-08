@@ -58,8 +58,10 @@ integrated.
 The separately pinned `prismarine-auth` 3.1.1 dependency is available from the npm
 registry. Chika's development helper now prepares device-code authentication, an
 in-memory token cache, the Bedrock auth chain, a multiplayer token, and a matching
-P-384 client key. Its real account flow and resulting token have not been tested; it
-does not unblock installation of `bedrock-protocol` or establish server compatibility.
+P-384 client key. A session wrapper wires those outputs into the NetherNet adapter
+and clears its cache at teardown. Its real account flow, token issuance, and server
+connection have not been tested; it does not unblock installation of
+`bedrock-protocol` or establish server compatibility.
 
 ## Compatibility matrix
 

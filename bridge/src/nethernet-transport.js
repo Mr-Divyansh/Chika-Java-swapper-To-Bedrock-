@@ -8,13 +8,7 @@ const DEFAULT_TIMEOUT_MS = 15000
 const MAX_TIMEOUT_MS = 60000
 const SERVER_KEY_PATTERN = /^sha256:[a-f0-9]{64}$/
 
-function validateNethernetOptions ({
-  url,
-  serverKey,
-  privateKey,
-  token,
-  responseTimeoutMs = DEFAULT_TIMEOUT_MS
-} = {}) {
+function validateNethernetDestination (url, serverKey) {
   if (typeof url !== 'string') throw new TypeError('A NetherNet server URL is required')
 
   let origin
@@ -36,6 +30,18 @@ function validateNethernetOptions ({
   if (serverKey !== undefined && !SERVER_KEY_PATTERN.test(serverKey)) {
     throw new TypeError('serverKey must be a sha256 fingerprint in lowercase hex')
   }
+
+  return { origin, serverKey }
+}
+
+function validateNethernetOptions ({
+  url,
+  serverKey,
+  privateKey,
+  token,
+  responseTimeoutMs = DEFAULT_TIMEOUT_MS
+} = {}) {
+  const { origin } = validateNethernetDestination(url, serverKey)
 
   const tokenSegments = typeof token === 'string' ? token.split('.') : []
   if (tokenSegments.length !== 3 || tokenSegments.some(segment => segment.length === 0)) {
@@ -168,4 +174,8 @@ function openNethernetConnection (options) {
   })
 }
 
-module.exports = { openNethernetConnection, validateNethernetOptions }
+module.exports = {
+  openNethernetConnection,
+  validateNethernetDestination,
+  validateNethernetOptions
+}
