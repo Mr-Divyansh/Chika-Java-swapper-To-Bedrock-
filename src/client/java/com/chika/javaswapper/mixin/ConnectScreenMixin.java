@@ -4,6 +4,7 @@ import com.chika.javaswapper.config.BedrockDetectionConfig;
 import com.chika.javaswapper.net.BedrockNetherNetDetector;
 import com.chika.javaswapper.net.BedrockServerInfo;
 import com.chika.javaswapper.ui.BedrockDetectedScreen;
+import com.chika.javaswapper.mixin.MinecraftAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,7 +31,7 @@ public abstract class ConnectScreenMixin {
         CompletableFuture.supplyAsync(() ->
                 BedrockNetherNetDetector.detect(address.getHost(), address.getPort())
         ).whenComplete((detected, error) -> minecraft.execute(() -> {
-            if (minecraft.screen != parent) return;
+            if (((MinecraftAccessor) (Object) minecraft).chika$getScreen() != parent) return;
             if (error == null && detected != null && detected.isPresent()) {
                 BedrockServerInfo info = detected.get();
                 minecraft.setScreen(new BedrockDetectedScreen(parent,
