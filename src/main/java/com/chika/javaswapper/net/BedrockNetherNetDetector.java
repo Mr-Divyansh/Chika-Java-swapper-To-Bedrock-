@@ -55,7 +55,8 @@ public final class BedrockNetherNetDetector {
             String name = stringValue(json, "name");
             String version = stringValue(json, "version");
             int protocol = intValue(json, "protocol");
-            if (name.isBlank() || version.isBlank() || protocol <= 0) return Optional.empty();
+            if (name.isBlank() || name.strip().toLowerCase(Locale.ROOT).startsWith("server not found")
+                    || version.isBlank() || protocol <= 0) return Optional.empty();
             return Optional.of(new BedrockServerInfo(name, version, protocol,
                     stringValue(json, "level"), intValue(json, "players"),
                     intValue(json, "maxPlayers"), intValue(json, "gameType")));

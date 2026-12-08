@@ -31,4 +31,14 @@ class BedrockNetherNetDetectorTest {
         assertTrue(BedrockNetherNetDetector.parseResponse(200, "application/json",
                 "{\"name\":\"test\",\"version\":\"1.26.50\"}").isEmpty());
     }
+
+    @Test void rejectsAternosUnavailableServerMetadata() {
+        String json = """
+                {"name":"Server not found.\\nGet this server more RAM for free! > craft.link/ram",
+                 "protocol":2225,"version":"26.60","level":"Aternos",
+                 "players":0,"maxPlayers":0,"gameType":0}
+                """;
+        assertTrue(BedrockNetherNetDetector.parseResponse(
+                200, "application/json", json).isEmpty());
+    }
 }
