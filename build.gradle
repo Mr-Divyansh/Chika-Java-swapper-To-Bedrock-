@@ -1,1 +1,47 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
 
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "chika_java_swapper" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "com.google.code.gson:gson:${project.gson_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${project.junit_version}"
+}
+
+processResources {
+    def modVersion = project.version
+    inputs.property "version", modVersion
+    filesMatching("fabric.mod.json") { expand "version": modVersion }
+    from("Chika Java-to-Bedrock Swapper.png") {
+        into "assets/chika_java_swapper"
+        rename { "icon.png" }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = "UTF-8"
+}
+
+tasks.test { useJUnitPlatform() }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from("LICENSE") { rename { "${it}_${project.name}" } }
+}

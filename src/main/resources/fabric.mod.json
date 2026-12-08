@@ -1,1 +1,18 @@
-
+{
+  "schemaVersion": 1,
+  "id": "chika_java_swapper",
+  "version": "${version}",
+  "name": "Chika Java-to-Bedrock Swapper",
+  "description": "Detects Bedrock NetherNet servers from a Java client and lays the foundation for a reverse protocol bridge.",
+  "authors": ["DG2BOSS"],
+  "contact": {
+    "homepage": "https://github.com/Mr-Divyansh/Chika-Java-swapper-To-Bedrock-",
+    "sources": "https://github.com/Mr-Divyansh/Chika-Java-swapper-To-Bedrock-",
+    "issues": "https://github.com/Mr-Divyansh/Chika-Java-swapper-To-Bedrock-/issues"
+  },
+  "icon": "assets/chika_java_swapper/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.chika.javaswapper.ChikaJavaSwapperClient"] },
+  "mixins": [{ "config": "chika-java-swapper.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.1.2", "java": ">=25" }
+}
