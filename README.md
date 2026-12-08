@@ -2,7 +2,7 @@
 
 A client-side Fabric mod for Minecraft Java 26.1.2. Chika detects Bedrock Dedicated Servers exposing the official NetherNet HTTP signaling endpoint. Ordinary Java servers continue through vanilla networking.
 
-## Current release: 1.0.0 - Bedrock detection
+## Current release: 1.0.1 - Bedrock detection
 
 This build checks configured candidate ports using `GET /v1/join`. A valid NetherNet metadata response opens a Chika detection screen. A negative, invalid, unavailable or timed-out response resumes vanilla Java connection asynchronously.
 
@@ -10,13 +10,13 @@ This build checks configured candidate ports using `GET /v1/join`. A valid Nethe
 
 ## Target
 - Minecraft Java 26.1.2
-- Fabric Loader 0.20.1+
+- Fabric Loader 0.19.3+
 - Java 25+
 - Bedrock Dedicated Server using NetherNet (initial test target reported as BDS 1.26.66.1)
 
 ## Install
 1. Install Minecraft Java 26.1.2 with Fabric Loader.
-2. Copy `mod/Chika-Java-to-Bedrock-Swapper-1.0.0.jar` into the instance `mods` folder.
+2. Copy `mod/Chika-Java-to-Bedrock-Swapper-1.0.1.jar` into the instance `mods` folder.
 3. Start the instance and connect through the normal multiplayer screen.
 
 The supplied logo is packaged as the mod icon for Fabric's mod list.
