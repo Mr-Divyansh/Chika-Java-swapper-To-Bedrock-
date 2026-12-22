@@ -1,0 +1,5 @@
+{
+  "name": "Chika Java-to-Bedrock Swapper",
+  "description": "Detects Bedrock Dedicated Servers exposing the NetherNet HTTP signaling endpoint (/v1/join) with configurable candidate ports, HTTPS-first probing, and vanilla Java fallback.",
+  "requestFramePermissions": []
+}
