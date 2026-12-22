@@ -1,0 +1,319 @@
+---- Minecraft Network Protocol Error Report ----
+// Please insert The Internet CD #4
+
+Time: 2026-12-23 02:19:56
+Description: Packet handling error
+
+io.netty.handler.codec.DecoderException: Failed to decode packet 'clientbound/minecraft:cookie_request'
+	at knot//net.minecraft.network.codec.IdDispatchCodec.decode(IdDispatchCodec.java:41)
+	at knot//net.minecraft.network.codec.IdDispatchCodec.decode(IdDispatchCodec.java:14)
+	at knot//net.minecraft.network.PacketDecoder.decode$mixinextras$wrapped$7(PacketDecoder.java:30)
+	at knot//net.minecraft.network.PacketDecoder.mixinextras$bridge$decode$mixinextras$wrapped$7$8(PacketDecoder.java)
+	at knot//net.minecraft.network.PacketDecoder.md603fae$fabric-networking-api-v1$lambda$wrapWithContext$0$0(PacketDecoder.java:542)
+	at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(ScopedValueContainer.java:112)
+	at java.base/jdk.internal.vm.ScopedValueContainer.run(ScopedValueContainer.java:98)
+	at java.base/java.lang.ScopedValue$Carrier.run(ScopedValue.java:466)
+	at knot//net.minecraft.network.PacketDecoder.wrapMethod$bjo000$fabric-networking-api-v1$wrapWithContext(PacketDecoder.java:542)
+	at knot//net.minecraft.network.PacketDecoder.decode(PacketDecoder.java)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:530)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:469)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeue(FlowControlHandler.java:201)
+	at knot//io.netty.handler.flow.FlowControlHandler.channelRead(FlowControlHandler.java:163)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+	at knot//io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:293)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+	at knot//io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:168)
+	at knot//io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at knot//io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at knot//io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: net.minecraft.IdentifierException: Non [a-z0-9_.-] character in namespace of identifier: {\"text\":\"\u00A77Hello \u00A7aDG2BOSS\u00A77!\\n\u00A78You are trying to connect to phnicSMP.aternos.me.\\n\\n\u00A77Unfortunately, you have to use a \u00A7adifferent address\u00A77 to connect to the server.\\n\u00A77Try to connect using this address:\\n\\n\u00A78\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\\n\u00A7aphnicSMP.aternos.me\u00A76:19132\\n\u00A7r\u00A78\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\u2584\\n\\n\u00A77Make sure to include both, the \u00A7aaddress\u00A77 and the \u00A76port\u00A77 at the end of the address.\\n\u00A77For a full explanation and potential solutions, read our article here: \u00A7baternos.org/connect\"}
+	at knot//net.minecraft.resources.Identifier.assertValidNamespace(Identifier.java:260)
+	at knot//net.minecraft.resources.Identifier.createUntrusted(Identifier.java:41)
+	at knot//net.minecraft.resources.Identifier.bySeparator(Identifier.java:73)
+	at knot//net.minecraft.resources.Identifier.parse(Identifier.java:49)
+	at knot//net.minecraft.network.FriendlyByteBuf.readIdentifier(FriendlyByteBuf.java:591)
+	at knot//net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket.<init>(ClientboundCookieRequestPacket.java:15)
+	at knot//net.minecraft.network.codec.StreamCodec$2.decode(StreamCodec.java:41)
+	at knot//net.minecraft.network.codec.StreamCodec$5.decode(StreamCodec.java:95)
+	at knot//net.minecraft.network.codec.StreamCodec$5.decode(StreamCodec.java:91)
+	at knot//net.minecraft.network.codec.IdDispatchCodec.decode(IdDispatchCodec.java:36)
+	... 38 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Netty NIO IO #15
+Stacktrace:
+	at knot//net.minecraft.network.codec.IdDispatchCodec.decode(IdDispatchCodec.java:41)
+	at knot//net.minecraft.network.codec.IdDispatchCodec.decode(IdDispatchCodec.java:14)
+	at knot//net.minecraft.network.PacketDecoder.decode$mixinextras$wrapped$7(PacketDecoder.java:30)
+	at knot//net.minecraft.network.PacketDecoder.mixinextras$bridge$decode$mixinextras$wrapped$7$8(PacketDecoder.java)
+Mixins in Stacktrace:
+	net.minecraft.network.codec.IdDispatchCodec:
+		net.fabricmc.fabric.mixin.networking.IdDispatchCodecMixin (fabric-networking-api-v1.mixins.json)
+	net.minecraft.network.PacketDecoder:
+		net.fabricmc.fabric.mixin.networking.accessor.PacketDecoderAccessor (fabric-networking-api-v1.mixins.json)
+		net.fabricmc.fabric.mixin.networking.PacketDecoderMixin (fabric-networking-api-v1.mixins.json)
+
+-- Connection --
+Details:
+	Protocol: configuration
+	Flow: CLIENTBOUND
+	Is Local: false
+	Server type: OTHER
+	Server brand: ~~NULL~~
+Stacktrace:
+	at knot//net.minecraft.network.PacketListener.fillCrashReport(PacketListener.java:33)
+	at knot//net.minecraft.network.protocol.PacketUtils.fillCrashReport(PacketUtils.java:47)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.storeDisconnectionReport(ClientCommonPacketListenerImpl.java:146)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.createDisconnectionInfo(ClientCommonPacketListenerImpl.java:137)
+	at knot//net.minecraft.network.Connection.exceptionCaught(Connection.java:134)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:289)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:271)
+	at knot//io.netty.channel.ChannelInboundHandlerAdapter.exceptionCaught(ChannelInboundHandlerAdapter.java:143)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:289)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:359)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeue(FlowControlHandler.java:201)
+	at knot//io.netty.handler.flow.FlowControlHandler.channelRead(FlowControlHandler.java:163)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:356)
+	at knot//io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:293)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:354)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+	at knot//io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:168)
+	at knot//io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at knot//io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at knot//io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Mixins in Stacktrace:
+	net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl:
+		net.fabricmc.fabric.mixin.networking.client.accessor.ClientCommonPacketListenerImplAccessor (fabric-networking-api-v1.client.mixins.json)
+		com.moulberry.flashback.mixin.playback.MixinClientCommonPacketListenerImpl (flashback.mixins.json)
+		net.fabricmc.fabric.mixin.networking.client.ClientCommonPacketListenerImplMixin (fabric-networking-api-v1.client.mixins.json)
+	net.minecraft.network.Connection:
+		com.ishland.vmp.mixins.networking.avoid_deadlocks.MixinClientConnection (vmp.mixins.json)
+		com.moulberry.flashback.mixin.record.MixinConnection (flashback.mixins.json)
+		link.e4mc.mixin.ConnectionMixin (e4mc.mixins.json)
+		baritone.launch.mixins.MixinNetworkManager (mixins.baritone-meteor.json)
+		com.ishland.vmp.mixins.networking.no_flush.MixinClientConnection (vmp.mixins.json)
+		io.github.kosmx.emotes.arch.mixin.ConnectionHandlerMixin (emotecraft-arch.mixins.json)
+		net.fabricmc.fabric.mixin.networking.ConnectionMixin (fabric-networking-api-v1.mixins.json)
+		net.fabricmc.fabric.mixin.recipe.sync.ConnectionMixin (fabric-recipe-api-v1.mixins.json)
+		com.ishland.vmp.mixins.access.IClientConnection (vmp.mixins.json)
+		de.maxhenkel.voicechat.mixin.ConnectionAccessor (voicechat.mixins.json)
+
+-- System Details --
+Details:
+	Minecraft Version: 26.1.2
+	Minecraft Version ID: 26.1.2
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.5.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 249358000 bytes (237 MiB) / 843055104 bytes (804 MiB) up to 5905580032 bytes (5632 MiB)
+	Memory (heap): init: 512MiB, used: 562MiB, committed: 804MiB, max: 5632MiB
+	Memory (non-head): init: 007MiB, used: 242MiB, committed: 249MiB, max: 000MiB
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+	Identifier: Intel64 Family 6 Model 142 Stepping 12
+	Microarchitecture: Whiskey Lake
+	Frequency (GHz): 1.80
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: Intel(R) UHD Graphics 620
+	Graphics card #0 vendor: Intel Corporation
+	Graphics card #0 VRAM (MiB): 1024.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.101.2135
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 2.67
+	Memory slot #0 type: DDR4
+	Virtual memory max (MiB): 15419.67
+	Virtual memory used (MiB): 11559.67
+	Swap memory total (MiB): 7351.88
+	Swap memory used (MiB): 741.57
+	Space in storage for jna.tmpdir (MiB): available: 61262.58, total: 241457.00
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): available: 61262.58, total: 241457.00
+	Space in storage for io.netty.native.workdir (MiB): available: 61262.58, total: 241457.00
+	Space in storage for java.io.tmpdir (MiB): available: 61262.58, total: 241457.00
+	Space in storage for workdir (MiB): available: 61262.58, total: 241457.00
+	JVM Flags: 3 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xms512m -Xmx5632m
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		appleskin: AppleSkin 3.0.9+mc26.1
+		badoptimizations: BadOptimizations 2.4.1
+		baritone-meteor: Baritone 26.1-SNAPSHOT
+			dev_babbaj_nether-pathfinder: nether-pathfinder 1.4.1
+		c2me: Concurrent Chunk Management Engine 0.4.0-alpha.0.4+26.1.2
+			c2me-base: Concurrent Chunk Management Engine (Base) 0.4.0-alpha.0.4+26.1.2
+			c2me-client-uncapvd: Concurrent Chunk Management Engine (Client/Uncap View Distance) 0.4.0-alpha.0.4+26.1.2
+			c2me-fixes-chunkio-threading-issues: Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues) 0.4.0-alpha.0.4+26.1.2
+			c2me-fixes-general-threading-issues: Concurrent Chunk Management Engine (Fixes/General/Threading Issues) 0.4.0-alpha.0.4+26.1.2
+			c2me-fixes-worldgen-threading-issues: Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues) 0.4.0-alpha.0.4+26.1.2
+			c2me-fixes-worldgen-vanilla-bugs: Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs) 0.4.0-alpha.0.4+26.1.2
+			c2me-notickvd: Concurrent Chunk Management Engine (No Tick View Distance) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-allocs: Concurrent Chunk Management Engine (Optimizations/Memory Allocations) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-chunkio: Concurrent Chunk Management Engine (Optimizations/Chunk IO) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-dfc: Concurrent Chunk Management Engine (Optimizations/Density Function Compiler) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-math: Concurrent Chunk Management Engine (Optimizations/Math) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-natives-math: Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-scheduling: Concurrent Chunk Management Engine (Optimizations/Scheduling) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-worldgen-general: Concurrent Chunk Management Engine (Optimizations/General WorldGen) 0.4.0-alpha.0.4+26.1.2
+			c2me-opts-worldgen-vanilla: Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen) 0.4.0-alpha.0.4+26.1.2
+			c2me-rewrites-chunk-serializer: Concurrent Chunk Management Engine (Rewrites/Chunk Serializer) 0.4.0-alpha.0.4+26.1.2
+			c2me-rewrites-chunk-system: Concurrent Chunk Management Engine (Rewrites/Chunk System) 0.4.0-alpha.0.4+26.1.2
+			c2me-rewrites-chunkio: Concurrent Chunk Management Engine (Rewrites/Chunk IO) 0.4.0-alpha.0.4+26.1.2
+			c2me-server-utils: Concurrent Chunk Management Engine (Server Utils) 0.4.0-alpha.0.4+26.1.2
+			c2me-threading-lighting: Concurrent Chunk Management Engine (Threading/Lighting) 0.4.0-alpha.0.4+26.1.2
+			com_electronwill_night-config_core: core 3.6.5
+			com_electronwill_night-config_toml: toml 3.6.5
+			com_github_ben-manes_caffeine_caffeine: caffeine 3.2.1
+			com_ibm_async_asyncutil: asyncutil 0.1.0
+			io_reactivex_rxjava3_rxjava: rxjava 3.1.12
+			mixinsquared: MixinSquared 0.3.7-beta.1
+			net_objecthunter_exp4j: exp4j 0.4.8
+			org_jctools_jctools-core: jctools-core 4.0.5
+			org_reactivestreams_reactive-streams: reactive-streams 1.0.4
+		chika_java_swapper: Chika Java-to-Bedrock Swapper 1.0.1
+		cloth-config: Cloth Config v26.1 26.1.154
+			cloth-basic-math: cloth-basic-math 0.6.1
+		craftedcore: CraftedCore 8.1
+		crosshairindicator: Crosshair Indicator 1.0.3
+		d_web_studio_chika_replay_helper: D Web Studio - Chika Replay Helper 5.5.1+mc26.1.2
+		displaydelight: Display Delight [Fabric] 1.8.3-mc26.1.2
+		e4mc: e4mc 6.1.1+modern
+			folk_sisby_kaleido-config: kaleido-config 0.3.3+1.3.2
+		emotecraft: Emotecraft 3.3.0-b.build.152
+			net_raphimc_noteblocklib: NoteBlockLib 3.2.1
+			translationfallbacks: Translation Fallbacks 1.2.0+mc.26.1-snapshot-10
+		emotecraft-recording-addon: Emotecraft Recording Addon 1.4.1
+		entity_model_features: Entity Model Features 3.2
+		entity_texture_features: Entity Texture Features 7.1
+		entityculling: EntityCulling 1.10.5
+			transition: TRansition 1.0.21
+			trender: TRender 1.0.15
+		fabric-api: Fabric API 0.155.5+26.1.2
+			fabric-api-base: Fabric API Base 2.0.3+ece063234c
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.12+d5a053b64c
+			fabric-biome-api-v1: Fabric Biome API (v1) 18.0.5+2fa62b4e4c
+			fabric-block-api-v1: Fabric Block API (v1) 3.0.2+ec56b6014c
+			fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.6+ec56b6014c
+			fabric-command-api-v2: Fabric Command API (v2) 3.0.5+e2bdee784c
+			fabric-content-registries-v0: Fabric Content Registries (v0) 11.3.2+af8a297c4c
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.6.2+4f11f7994c
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.3+9f78a5a84c
+			fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.13+a981f2874c
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.12+44a0bd1d4c
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 24.3.6+cda368334c
+			fabric-debug-api-v1: Fabric Debug API (v1) 1.0.1+c792624d4c
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.7+ad343a8d4c
+			fabric-entity-events-v1: Fabric Entity Events (v1) 5.0.2+e2bdee784c
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.2.4+07b380be4c
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.5+d871b99e4c
+			fabric-item-api-v1: Fabric Item API (v1) 14.3.1+6d1aaa724c
+			fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.4+e2bdee784c
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.1+df84eb3d4c
+			fabric-loot-api-v3: Fabric Loot API (v3) 3.0.13+00a1fba64c
+			fabric-menu-api-v1: Fabric Menu API (v1) 2.0.16+d871b99e4c
+			fabric-message-api-v1: Fabric Message API (v1) 7.0.5+dae8ce3e4c
+			fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.0.11+c80601bb4c
+			fabric-networking-api-v1: Fabric Networking API (v1) 6.3.3+446f5fd94c
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 23.1.3+abb459f14c
+			fabric-particles-v1: Fabric Particles (v1) 5.0.17+b61fef434c
+			fabric-permission-api-v1: Fabric Permission API (v1) 1.0.4+25ffbac14c
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 9.0.18+be4b75ae4c
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 7.1.2+2fa62b4e4c
+			fabric-renderer-api-v1: Fabric Renderer API (v1) 13.0.8+c80601bb4c
+			fabric-renderer-indigo: Fabric Renderer - Indigo 8.1.5+1403e82c4c
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.1+d871b99e4c
+			fabric-rendering-v1: Fabric Rendering (v1) 23.3.1+e9207d814c
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.1.0+83dd0ba34c
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.18+4fc5413f4c
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 2.0.11+4ddce2424c
+			fabric-screen-api-v1: Fabric Screen API (v1) 5.1.0+981dd9b24c
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.3+11a26f314c
+			fabric-sound-api-v1: Fabric Sound API (v1) 2.0.4+11a26f314c
+			fabric-tag-api-v1: Fabric Tag API (v1) 2.1.2+371cf5db4c
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.6+357ea7334c
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.3+3ff549fb4c
+		fabricloader: Fabric Loader 0.19.3
+			mixinextras: MixinExtras 0.5.4
+		fastclient-hud: Fastclient HUD 1.0.46
+		fastipping: Fast IP Ping 1.0.11
+		ferritecore: FerriteCore 9.0.0
+		flashback: Flashback 0.43.3
+			com_moulberry_mixinconstraints: mixinconstraints 1.0.8
+			lattice: Lattice 2.0.1+26.1
+			org_apache_commons_commons-math3: commons-math3 3.6.1
+			org_apache_httpcomponents_httpclient: httpclient 4.5.14
+			org_apache_httpcomponents_httpcore: httpcore 4.4.16
+		gammautils: Gamma Utils 3.0.0
+		healthindicatortxf: Health Indicator TXF 26.1.2-1.3.12-fabric
+			configlibtxf: ConfigLib TXF 26.1.2-2.0.4-fabric
+		immediatelyfast: ImmediatelyFast 1.15.3+26.1
+			net_lenni0451_reflect: Reflect 1.6.2
+		inventoryhud: Inventory HUD + 3.4.31
+		iris: Iris 1.10.9+mc26.1.1
+			io_github_douira_glsl-transformer: glsl-transformer 3.0.0-pre3
+			org_anarres_jcpp: jcpp 1.4.14
+			org_antlr_antlr4-runtime: antlr4-runtime 4.13.1
+		java: OpenJDK 64-Bit Server VM 25
+		lithium: Lithium 0.24.5+mc26.1.2
+		minecraft: Minecraft 26.1.2
+		mocap: Motion Capture 1.3.10
+		modmenu: Mod Menu 18.0.0-beta.1
+			placeholder-api: Placeholder API 3.0.0+26.1
+		moreculling: More Culling 1.7.1
+			conditional-mixin: conditional mixin 0.6.3
+		player_animation_library: Player Animation Library 1.2.6+mc.26.1
+			com_zigythebird_mochafloats: mochafloats 5.0.0
+			org_redlance_common-utils_services: services 1.2.8
+		reeses-sodium-options: Reese's Sodium Options 2.0.5+mc26.1.1
+		remorphed: ReMorphed 8.0
+		scalablelux: ScalableLux 0.2.0+fabric.2b63825
+		shulkerboxtooltip: Shulker Box Tooltip 5.2.18+26.1
+		skinlayers3d: 3d-Skin-Layers 1.11.2
+		sodium: Sodium 0.8.12+mc26.1.2
+		sodium-extra: Sodium Extra 0.8.7+mc26.1.1
+		statuseffecttimer: Status Effect Timer 2.0.0+26.1
+		vmp: Very Many Players 0.2.0+beta.7.234+26.1.2
+		voicechat: Simple Voice Chat 2.6.18+26.1.2
+			voicechat_api: Simple Voice Chat API 2.6.13
+		walkers: Walkers 8.2
+		wi_zoom: WI Zoom 1.7-MC26.1.2
+	Loaded Shaderpack: ComplementaryUnbound_r5.9.zip
+		Profile: HIGH (+0 options changed by user)
