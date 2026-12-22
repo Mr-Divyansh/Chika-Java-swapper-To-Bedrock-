@@ -104,7 +104,12 @@ function buildGuideText(config: BedrockDetectionConfig): string {
     'Requirements to compile the real .jar:',
     '- JDK 25+',
     '- Original repository: https://github.com/Mr-Divyansh/Chika-Java-swapper-To-Bedrock-',
-    '- Minecraft Java 26.1.2 with Fabric Loader 0.20.1+',
+    '- Minecraft Java 26.1.2 with Fabric Loader 0.19.3+ (compatible with 0.20.1+)',
+    '',
+    'Fix for "requires version 0.20.1 or later of mod Fabric Loader, found 0.19.3":',
+    '- In src/main/resources/fabric.mod.json, change "fabricloader": ">=0.20.1" to ">=0.19.3".',
+    '- In gradle.properties, set loader_version=0.19.3 if building against 0.19.3.',
+    '  (The build-and-install.ps1 script applies the fabric.mod.json patch automatically.)',
     '',
     'Steps:',
     '1. Replace src/client/java/com/chika/javaswapper/ui/BedrockDetectedScreen.java',
@@ -112,14 +117,44 @@ function buildGuideText(config: BedrockDetectionConfig): string {
     '2. Run in the repo folder:',
     '   - Windows: gradlew.bat build',
     '   - Linux/macOS: ./gradlew build',
-    '3. Copy the compiled JAR from build/libs/ into your Minecraft .minecraft/mods/ folder:',
-    '   - chika-java-swapper-0.1.0-dev.jar',
+    '3. Copy the compiled JAR from build/libs/ into your Minecraft mods folder:',
+    '   C:\\Users\\divy1\\AppData\\Roaming\\.fastclient\\profiles\\26-1-2\\mods',
     '   (Your fabric.mod.json has no extra mod JAR dependencies beyond Fabric Loader;',
     '    if you also run other Java mods, keep their required fabric-api JAR in mods/.)',
-    '4. Optional: place the downloaded chika-java-swapper.properties into .minecraft/config/',
+    '4. Optional: place the downloaded chika-java-swapper.properties into that profile config folder.',
     '',
     'Current exported configuration:',
     serializeProperties(config).trim(),
+    '',
+  ].join('\n');
+}
+
+function buildVsCodePrompt(config: BedrockDetectionConfig): string {
+  return [
+    'In my local repo `Chika-Java-swapper-To-Bedrock-` (Minecraft Java 26.1.2, JDK 25):',
+    '',
+    '1. Fix the Fabric Loader version mismatch crash:',
+    '   Error: "Mod chika_java_swapper requires version 0.20.1 or later of mod fabricloader, but only 0.19.3 is present!"',
+    '   - In `src/main/resources/fabric.mod.json`, change `"fabricloader": ">=0.20.1"` to `"fabricloader": ">=0.19.3"`.',
+    '   - In `gradle.properties`, set `loader_version=0.19.3` (verify there are no 0.20.x-only API calls).',
+    '   - Remove any stale duplicate Chika JARs from the mods folder before copying the new build.',
+    '',
+    '2. Update `src/client/java/com/chika/javaswapper/ui/BedrockDetectedScreen.java` so it:',
+    '   - Stays dormant on ordinary Java servers and only opens on detected Bedrock endpoints.',
+    '   - Asks "Are you sure you want to join this Bedrock world?" and displays server name, Bedrock version, protocol, host:port, and world name.',
+    '   - Includes a centered checkbox ("I understand Bedrock server rules apply in this world") that must be ticked before enabling the "Join Bedrock world" button.',
+    '   - Keeps layout safe for 854x480 windows (no overlapping text or clipped controls).',
+    '   - Clearly states when clicked that entering live gameplay stops at authentication until official Xbox auth, GameServerToken, WebRTC/NetherNet channels, and packet translation are implemented. Do not add cracked or unofficial authentication bypasses.',
+    '',
+    `3. Update \`BedrockDetectionConfig.java\` default \`timeout-millis\` to \`${config.timeoutMillis}\` (clamped \`200..3000\`) so HTTPS \`/v1/join\` probes on servers like Aternos finish cleanly on the first try.`,
+    '',
+    '4. Run `.\\gradlew.bat test` and `.\\gradlew.bat build`, fix any compile or test errors, then copy the built JAR (excluding `*-sources.jar`) to:',
+    '   `C:\\Users\\divy1\\AppData\\Roaming\\.fastclient\\profiles\\26-1-2\\mods`',
+    '   and write `chika-java-swapper.properties` to:',
+    '   `C:\\Users\\divy1\\AppData\\Roaming\\.fastclient\\profiles\\26-1-2\\config`',
+    `   with: enabled=${String(config.enabled)}, probe-ports=${config.probePorts.join(',') || '19132,19151'}, timeout-millis=${config.timeoutMillis}`,
+    '',
+    '5. Confirm the exact JAR filename copied and verify no duplicate chika_java_swapper JARs remain in mods.',
     '',
   ].join('\n');
 }
@@ -128,12 +163,25 @@ function buildWindowsScript(config: BedrockDetectionConfig): string {
   return [
     '# Run from the root of your Chika-Java-swapper-To-Bedrock- clone (requires JDK 25+)',
     '$ErrorActionPreference = "Stop"',
+    '',
+    '# Fix Fabric Loader 0.19.3 compatibility mismatch in fabric.mod.json',
+    '$modJsonPath = "src\\main\\resources\\fabric.mod.json"',
+    'if (Test-Path $modJsonPath) {',
+    '  $modJson = Get-Content -Raw -Path $modJsonPath',
+    '  if ($modJson -match \'"fabricloader"\\s*:\\s*">=0\\.20\\.1"\') {',
+    '    $modJson = $modJson -replace \'"fabricloader"\\s*:\\s*">=0\\.20\\.1"\', \'"fabricloader": ">=0.19.3"\'',
+    '    Set-Content -Encoding UTF8 -Path $modJsonPath -Value $modJson -NoNewline',
+    '    Write-Host "Updated fabric.mod.json to accept Fabric Loader >=0.19.3"',
+    '  }',
+    '}',
+    '',
     '.\\gradlew.bat build',
     '$jar = Get-ChildItem -Path "build\\libs" -Filter "*.jar" | Where-Object { $_.Name -notlike "*-sources.jar" } | Select-Object -First 1',
     'if (-not $jar) { throw "Built JAR not found in build\\libs" }',
     '$modsDir = "C:\\Users\\divy1\\AppData\\Roaming\\.fastclient\\profiles\\26-1-2\\mods"',
     '$configDir = "C:\\Users\\divy1\\AppData\\Roaming\\.fastclient\\profiles\\26-1-2\\config"',
     'New-Item -ItemType Directory -Force -Path $modsDir, $configDir | Out-Null',
+    'Get-ChildItem -Path $modsDir -Filter "*chika*java*swapper*.jar" -ErrorAction SilentlyContinue | Remove-Item -Force',
     'Copy-Item -Force $jar.FullName (Join-Path $modsDir $jar.Name)',
     `@"`,
     serializeProperties(config).trim(),
@@ -199,24 +247,36 @@ export function ModExportPanel({ config }: ModExportPanelProps) {
         </div>
       </div>
 
-      <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-[#181B27] p-6 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-[#181B27] p-6 lg:flex-row lg:items-center">
         <div>
           <h2 className="text-lg font-semibold text-[#F4F6FB]">
-            Build &amp; copy helper for Windows (JDK 25 required)
+            Build &amp; copy helper for Windows (Fabric Loader 0.19.3+ fixed)
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#939BB0]">
-            Compiles your local <span className="font-mono text-[#D8DCE8]">chika-java-swapper-0.1.0-dev.jar</span>{' '}
-            and copies it plus your synced config directly into your profile folders.
+            Automatically updates <span className="font-mono text-[#D8DCE8]">fabric.mod.json</span>{' '}
+            to accept Fabric Loader <span className="font-mono text-[#7BE6A2]">0.19.3+</span>, builds
+            your JAR with JDK 25, removes old duplicates, and copies the JAR + config into your
+            profile folder.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => downloadTextFile('build-and-install.ps1', buildWindowsScript(config))}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#FF78CF] px-6 py-3 text-sm font-semibold text-[#11131C] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
-        >
-          <Download className="h-4 w-4" aria-hidden="true" />
-          <span>Download build script</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => downloadTextFile('build-and-install.ps1', buildWindowsScript(config))}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#FF78CF] px-5 py-2.5 text-sm font-semibold text-[#11131C] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Download build script</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadTextFile('VSCODE_PROMPT.txt', buildVsCodePrompt(config))}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-[#F4F6FB] transition-colors hover:bg-white/[0.06] whitespace-nowrap shrink-0"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Download VS Code prompt</span>
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

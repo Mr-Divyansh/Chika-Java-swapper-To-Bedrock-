@@ -96,7 +96,7 @@ export function CompatibilityPanel() {
         <div>
           <p className="text-xs text-[#939BB0]">Original mod loader</p>
           <p className="mt-1 font-mono text-base font-medium text-[#F4F6FB] tabular-nums">
-            Fabric 0.20.1+
+            Fabric 0.19.3+
           </p>
         </div>
         <div>
